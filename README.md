@@ -34,6 +34,8 @@ Finally, I had sketched Safety, Guardrails, and Behaviour as three separate midd
 
 To see it work right away, open the dashboard and click **Simulate Maya's Question** in the top-right (or **Maya: Friday Release** inside the **Ask Recon** card).
 
+![Recon dashboard catching Maya's Friday release question](docs/screenshots/dashboard-maya.png)
+
 - Engineer: `Maya Lin (Payments)`
 - Question: `"How to release on a Friday."`
 
