@@ -111,7 +111,7 @@ You can start the stdio MCP server directly with:
 npm run mcp
 ```
 
-Or add it to your `claude_desktop_config.json` / `.mcp.json` (adjust the paths if your folder is somewhere else):
+Or add it to your `claude_desktop_config.json` / `.mcp.json`:
 
 ```json
 {
@@ -129,6 +129,9 @@ Or add it to your `claude_desktop_config.json` / `.mcp.json` (adjust the paths i
   }
 }
 ```
+
+- Replace `/path/to/Recon` with the full path to your local clone for both the MCP server file (`packages/harness/src/mcp.ts`) and `RECON_DATA_DIR` (`data`).
+- If you prefer running the compiled JS instead of `tsx`, run `npm run build` first and set `"command": "node"` with `"args": ["/path/to/Recon/packages/harness/dist/mcp.js"]`.
 
 Whenever your AI client calls `consult_recon`, the intervention is appended to `data/audit-log.json` and appears in the dashboard within two seconds.
 
