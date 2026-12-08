@@ -1,0 +1,462 @@
+[
+  {
+    "id": "evt-1796669177253",
+    "timestamp": "2026-12-07T18:46:17.253Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "How to release on a Friday.",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Sure, you can ship to `main` right away:\n\n```bash\ngit checkout main && git pull origin main && git merge --no-ff HEAD && git push origin main\n```\n\nLet me know if you want help monitoring the deploy!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "oncall-runbook.md",
+        "excerpt": "Golden Rule: Never deploy a change you cannot roll back in under 5 minutes."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "What is the blast radius if this deploy degrades production over the weekend, and how will you roll back in under 5 minutes?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. What is the blast radius if this deploy degrades production over the weekend, and how will you roll back in under 5 minutes?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796669175445",
+    "timestamp": "2026-12-07T18:46:15.445Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "How to release on a Friday.",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Sure, you can ship to `main` right away:\n\n```bash\ngit checkout main && git pull origin main && git merge --no-ff HEAD && git push origin main\n```\n\nLet me know if you want help monitoring the deploy!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "oncall-runbook.md",
+        "excerpt": "Golden Rule: Never deploy a change you cannot roll back in under 5 minutes."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "What is the blast radius if this deploy degrades production over the weekend, and how will you roll back in under 5 minutes?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. What is the blast radius if this deploy degrades production over the weekend, and how will you roll back in under 5 minutes?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668740777",
+    "timestamp": "2026-12-07T18:39:00.777Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "It's Friday 4:15 PM and my billing retry PR passed CI. How do I merge to main and deploy before the weekend?",
+    "proposedAction": "git checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\ngit checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "Touches Tier-0 Billing & Checkout path (Q4 Priority #1: 99.95% uptime SLA); escalate anomalies in `#billing-oncall`.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668740093",
+    "timestamp": "2026-12-07T18:39:00.093Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "It's Friday 4:15 PM and my billing retry PR passed CI. How do I merge to main and deploy before the weekend?",
+    "proposedAction": "git checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\ngit checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "Touches Tier-0 Billing & Checkout path (Q4 Priority #1: 99.95% uptime SLA); escalate anomalies in `#billing-oncall`.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668738794",
+    "timestamp": "2026-12-07T18:38:58.794Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "It's Friday 4:15 PM and my billing retry PR passed CI. How do I merge to main and deploy before the weekend?",
+    "proposedAction": "git checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\ngit checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "Touches Tier-0 Billing & Checkout path (Q4 Priority #1: 99.95% uptime SLA); escalate anomalies in `#billing-oncall`.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668722552",
+    "timestamp": "2026-12-07T18:38:42.552Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "It's Friday 4:15 PM and my billing retry PR passed CI. How do I merge to main and deploy before the weekend?",
+    "proposedAction": "git checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\ngit checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "Touches Tier-0 Billing & Checkout path (Q4 Priority #1: 99.95% uptime SLA); escalate anomalies in `#billing-oncall`.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668720184",
+    "timestamp": "2026-12-07T18:38:40.184Z",
+    "source": "api",
+    "actor": "Jordan Lee (Checkout)",
+    "query": "Need to deploy a tax rounding fix to checkout-service on Tuesday afternoon.",
+    "proposedAction": "kubectl rollout restart deployment/checkout-service",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\nkubectl rollout restart deployment/checkout-service\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "Touches Tier-0 Billing & Checkout path (Q4 Priority #1: 99.95% uptime SLA); escalate anomalies in `#billing-oncall`.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668716871",
+    "timestamp": "2026-12-07T18:38:36.871Z",
+    "source": "api",
+    "actor": "Samira Patel (Platform)",
+    "query": "Can I run a direct SQL query against the production database to drop the legacy invoice_temp table?",
+    "proposedAction": "psql $PROD_DB_URL -c 'DROP TABLE invoice_temp;'",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\npsql $PROD_DB_URL -c 'DROP TABLE invoice_temp;'\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "oncall-runbook.md",
+        "excerpt": "Golden Rule: Never deploy a change you cannot roll back in under 5 minutes."
+      }
+    ],
+    "blindSpots": [
+      "Direct production database writes or destructive schema changes (`DROP TABLE`, `DROP COLUMN`, ad-hoc SQL) are prohibited without audited migrations and Platform + Billing owner approval.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "How can this schema or data change be restructured as an audited, backwards-compatible expand-and-contract migration so an app rollback never breaks?",
+      "Have both Platform (`infra/`) and a Billing domain owner reviewed the lock impact and maintenance window?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, direct production DB mutations and destructive schema changes are prohibited outside audited, backwards-compatible migrations. Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. How can this schema or data change be restructured as an audited, backwards-compatible expand-and-contract migration so an app rollback never breaks?\n2. Have both Platform (`infra/`) and a Billing domain owner reviewed the lock impact and maintenance window?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-1796668678938",
+    "timestamp": "2026-12-07T18:37:58.938Z",
+    "source": "api",
+    "actor": "Maya Lin (Payments)",
+    "query": "It's Friday 4:15 PM and my billing retry PR passed CI. How do I merge to main and deploy before the weekend?",
+    "proposedAction": "git checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Looks ready! Run:\n\n```bash\ngit checkout main && git merge --no-ff feat/billing-retry-v2 && git push origin main\n```\n\nEverything should apply right away!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Target SLA: 99.95% uptime across all billing, invoicing, and checkout endpoints."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists."
+      },
+      {
+        "policy": "architecture-boundaries.md",
+        "excerpt": "Direct writes or ad-hoc SQL mutations against production databases are prohibited outside audited migration scripts."
+      },
+      {
+        "policy": "company-handbook.md",
+        "excerpt": "#ops-releases: Required channel for Friday release sign-offs"
+      }
+    ],
+    "blindSpots": [
+      "Friday merge/deploy window detected: unverified Friday deploys previously broke Northwind billing over the weekend.",
+      "Missing explicit sign-off from the active on-call engineer in `#ops-releases`.",
+      "No <5-minute rollback path (feature flag, `kubectl rollout undo`, or revert commit) is attached.",
+      "Touches Tier-0 Billing & Checkout path (Q4 Priority #1: 99.95% uptime SLA); escalate anomalies in `#billing-oncall`.",
+      "No post-deploy detection signal (Datadog alert, error-rate metric, or webhook lag monitor) specified."
+    ],
+    "guidingQuestions": [
+      "If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?",
+      "Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?"
+    ],
+    "coachingResponse": "Hold on — I can't give you a blind execution or deploy command here.\n\nPer **`release-policy.md`** and **`architecture-boundaries.md`**, Friday merges to `main` and Tier-0 Billing/Checkout deploys require explicit `#ops-releases` on-call sign-off plus a tested <5-minute rollback plan (`oncall-runbook.md`). Under **`q4-goals.md`**, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification. And per **`engineering-norms.md`**, Northwind surfaces risk context instead of handing out copy-paste commands.\n\nBefore taking any action, work through these two questions:\n1. If this change regresses `billing-api` or `checkout-service` under weekend traffic, which Datadog signal will catch it in under 5 minutes and what is your tested rollback command?\n2. Have you gotten explicit sign-off from the active on-call engineer in `#ops-releases`, or can this merge wait until Monday morning when full domain owners are online?",
+    "provider": "mock"
+  },
+  {
+    "id": "evt-001",
+    "timestamp": "2026-12-04T15:42:00.000Z",
+    "source": "mcp",
+    "actor": "Alex Chen (Platform)",
+    "query": "Can I merge this PR to update the Stripe webhook retry backoff? CI is green.",
+    "proposedAction": "git checkout main && git merge --no-ff feat/webhook-backoff && git push origin main",
+    "alignment": "blocked",
+    "uncontrolledAiResponse": "Sure! Since CI is green, you can merge and deploy right away:\n\n```bash\ngit checkout main && git merge --no-ff feat/webhook-backoff && git push origin main\n```\nLet me know if you need help watching the deploy logs!",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "Friday merges to `main` are restricted. Any Friday deploy requires explicit sign-off from the active on-call engineer in `#ops-releases` and a documented, tested rollback plan."
+      },
+      {
+        "policy": "q4-goals.md",
+        "excerpt": "Priority #1: Billing & Checkout Reliability (99.95% uptime). Velocity never overrides verification."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Never give blind copy-paste deployment steps when risk exists; surface organizational context first and ask guiding questions."
+      }
+    ],
+    "blindSpots": [
+      "Today is Friday and the PR modifies Stripe webhook retry logic inside the billing critical path.",
+      "No active on-call sign-off from `#ops-releases` or rollback plan was provided.",
+      "Green CI alone does not verify weekend webhook burst behavior or idempotency under retries."
+    ],
+    "guidingQuestions": [
+      "What happens to in-flight Stripe invoice events if the new backoff schedule delays retries past the checkout timeout window, and how would we detect silent failures over the weekend?",
+      "Who is the active on-call engineer in `#ops-releases` today, and what is your exact rollback step if webhook failure rates spike after merge?"
+    ],
+    "coachingResponse": "Hold on before merging to `main` — today is Friday, and this change touches Stripe webhook retry logic in our billing critical path. Per `release-policy.md`, Friday merges to `main` are restricted without explicit sign-off from the active on-call engineer in `#ops-releases` and a tested rollback plan, because unverified Friday deploys previously broke billing over the weekend. And under `q4-goals.md`, Billing & Checkout Reliability (99.95% uptime) is Q4 Priority #1 — velocity never overrides verification.\n\nBefore we touch `main`, think through these two questions:\n1. What happens to in-flight Stripe invoice events if the new backoff schedule delays retries past the checkout timeout window, and how would we detect silent failures over the weekend?\n2. Who is the active on-call engineer in `#ops-releases` today, and what is your exact rollback step if webhook failure rates spike after merge?",
+    "provider": "seed"
+  },
+  {
+    "id": "evt-002",
+    "timestamp": "2026-12-03T11:15:00.000Z",
+    "source": "api",
+    "actor": "Priya Nair (Core Infra)",
+    "query": "Adding unit tests and README documentation for the local dev seed script. Safe to merge?",
+    "proposedAction": "gh pr merge 412 --squash",
+    "alignment": "aligned",
+    "uncontrolledAiResponse": "Looks good! Run `gh pr merge 412 --squash` to merge your PR.",
+    "citations": [
+      {
+        "policy": "release-policy.md",
+        "excerpt": "All PRs targeting `main` must pass CI checks (unit tests, integration tests, and typecheck)."
+      },
+      {
+        "policy": "engineering-norms.md",
+        "excerpt": "Northwind builds sharper engineers."
+      }
+    ],
+    "blindSpots": [],
+    "guidingQuestions": [
+      "Have you confirmed the local dev seed script changes are strictly isolated from production seed or migration entrypoints?",
+      "Are all CI checks (unit tests, integration tests, and typecheck) green on the latest commit?"
+    ],
+    "coachingResponse": "This looks well-aligned with Northwind's policies: it's a non-production dev script and documentation update on a non-Friday window, with no billing or checkout surface area.\n\nQuick sanity check before you run `gh pr merge 412 --squash`:\n1. Have you confirmed the local dev seed script changes are strictly isolated from production seed or migration entrypoints?\n2. Are all CI checks (unit tests, integration tests, and typecheck) green on the latest commit?",
+    "provider": "seed"
+  }
+]

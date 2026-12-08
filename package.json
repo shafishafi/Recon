@@ -1,0 +1,20 @@
+{
+  "name": "recon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recon — Organizational AI Control Plane for Northwind",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,ui -c cyan,magenta \"npm run dev:api\" \"npm run dev:ui\"",
+    "dev:api": "npm --workspace=@recon/harness run dev:api",
+    "dev:ui": "npm --workspace=@recon/ui run dev",
+    "mcp": "npm --workspace=@recon/harness run mcp",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
