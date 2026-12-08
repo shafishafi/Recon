@@ -120,10 +120,10 @@ Or add it to your `claude_desktop_config.json` / `.mcp.json` (adjust the paths i
       "command": "npx",
       "args": [
         "tsx",
-        "/Users/shafi/WEE/Recon/packages/harness/src/mcp.ts"
+        "/path/to/Recon/packages/harness/src/mcp.ts"
       ],
       "env": {
-        "RECON_DATA_DIR": "/Users/shafi/WEE/Recon/data"
+        "RECON_DATA_DIR": "/path/to/Recon/data"
       }
     }
   }
